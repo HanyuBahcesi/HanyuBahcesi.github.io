@@ -27,30 +27,34 @@
 
   <h2>1. Toplanan veriler</h2>
   <ul>
-    <li><strong>Uygulama verileri:</strong> Okuma ilerlemesi, ayarlar ve kelime/tercih bilgileri cihazınızda AES-256 ile şifrelenmiş yerel veritabanında (SQLCipher) ve cihaz depolamasında saklanır; tarafımıza gönderilmez. Android otomatik yedekleme bu verileri içermez.</li>
-    <li><strong>Çökme ve tanılama verileri:</strong> Firebase Crashlytics (Google) aracılığıyla uygulama çökmeleri (Dart/Flutter ve yerel kod), hata yığın izleri, çökme anındaki cihaz/uygulama sürümü, işletim sistemi bilgileri, cihaz tanımlayıcısı ve Crashlytics kurulum kimliği otomatik olarak toplanır (uygulama içinde kapatma seçeneği yoktur). Bu veriler yalnızca hataları tespit etmek ve gidermek için kullanılır.</li>
-    <li><strong>İçerik senkronizasyonu:</strong> Yayınlanan şarkı listesi, sözler ve ses dosyaları herkese açık Cloudflare R2 içerik dağıtım ağı üzerinden (https://pub-b0c2def2bdc244eea869311104c91912.r2.dev) salt okunur olarak indirilir. İsteklerde hesap veya kişisel bilgi gönderilmez; bağlantı sırasında IP adresiniz teknik olarak sunucu tarafından görülebilir.</li>
+    <li><strong>Uygulama verileri:</strong> Okuma ilerlemesi, ayarlar, kelime/tercih bilgileri ve dinleme geçmişi cihazınızda AES-256 ile şifrelenmiş yerel veritabanında (SQLCipher) ve cihaz depolamasında saklanır; tarafımıza gönderilmez. Veritabanı şifreleme anahtarı rastgele üretilir ve Android Keystore korumalı güvenli depolama alanında (FlutterSecureStorage) tutulur. Android otomatik yedekleme bu verileri içermez (uygulamada yedekleme kapalıdır).</li>
+    <li><strong>Çökme ve tanılama verileri:</strong> Uygulama kararlılığını artırmak amacıyla Firebase Crashlytics (Google) kullanılır. Bu hizmet aracılığıyla uygulama çökme kayıtları, hata yığın izleri, uygulama ve işletim sistemi sürümleri, cihaz modeli ve teknik özellikleri, Crashlytics kurulum kimliği ve Firebase kurulum kimliği gibi teknik veriler otomatik olarak işlenebilir. Bu veriler uygulama hatalarını tespit etmek ve gidermek amacıyla kullanılır. Çökme raporlarının toplanması uygulama içinde kullanıcı tarafından kapatılamaz.</li>
+    <li><strong>İçerik senkronizasyonu:</strong> Yayınlanan şarkı listesi, sözler ve ses dosyaları Cloudflare R2 içerik dağıtım hizmeti üzerinden (https://pub-b0c2def2bdc244eea869311104c91912.r2.dev) salt okunur olarak indirilir. İsteklerde hesap veya kişisel bilgi gönderilmez; bağlantı sırasında IP adresiniz ve temel bağlantı bilgileri teknik olarak Cloudflare tarafından görülebilir. R2 alanı herkese açık içerik sunar; bağlantı adresine sahip herkes bu eğitim amaçlı ses dosyalarını indirebilir. Bu statik alan adı içerik dağıtımı için kullanılır ve kişisel veri barındırmaz.</li>
     <li><strong>Hesap:</strong> Uygulamada kullanıcı hesabı, giriş veya kayıt yoktur; ad, e-posta, telefon gibi kimlik bilgileri toplanmaz.</li>
-    <li><strong>Üçüncü taraf içerik:</strong> Melodi Bahçesi'ndeki YouTube videoları uygulama içi web görünümünde YouTube'dan oynatılır; bu sırada Google'ın gizlilik politikası geçerlidir.</li>
+    <li><strong>Üçüncü taraf içerik (YouTube):</strong> Melodi Bahçesi'ndeki YouTube videoları uygulama içi web görünümünde YouTube'dan oynatılır. Bu sırada Google ve YouTube'un kendi gizlilik politikaları ile kullanım koşulları geçerlidir; Google'a IP adresi, cihaz/tarayıcı bilgileri ve oynatma ile ilgili teknik veriler iletilebilir.</li>
     <li><strong>Reklam:</strong> Uygulamada reklam yoktur, reklam kimliği kullanılmaz.</li>
   </ul>
 
   <h2>2. Verilerin kullanım amacı</h2>
-  <p>Çökme verileri yalnızca uygulama hatalarını tespit etmek ve gidermek, uygulama kararlılığını artırmak için kullanılır. İçerik senkronizasyonu yayınlanan içeriği güncel tutmak için yapılır.</p>
+  <p>Çökme ve tanılama verileri yalnızca uygulama hatalarını tespit etmek ve gidermek, uygulama kararlılığını artırmak için kullanılır. İçerik senkronizasyonu yayınlanan içeriği güncel tutmak için yapılır. Teknik hizmet sağlayıcılar bu verileri yalnızca hizmetin sunulması ve güvenliğinin sağlanması kapsamında işler.</p>
 
   <h2>3. Paylaşım</h2>
-  <p>Kişisel verileriniz satılmaz, reklam veya pazarlama amacıyla kullanılmaz ve üçüncü taraflarla paylaşılmaz. Çökme verileri yalnızca teknik hizmet sağlayıcı Google (Firebase Crashlytics) tarafından işlenir.</p>
+  <p>Kişisel veriler reklam veya pazarlama amacıyla satılmaz ya da kullanılmaz. Uygulamanın çalışması için gerekli teknik hizmetler kapsamında Google (Firebase Crashlytics) ve Cloudflare (R2 içerik dağıtım hizmeti) tarafından teknik veriler işlenebilir. Bu hizmet sağlayıcılar, kendi hizmetlerinin sunulması ve güvenliğinin sağlanması kapsamında ilgili teknik verileri işleyebilir. YouTube içerikleri oynatılırken Google'ın kendi gizlilik politikası geçerlidir.</p>
 
   <h2>4. Saklama ve silme</h2>
-  <p>Yerel veriler cihazınızda kalır ve uygulamayı kaldırdığınızda silinir. Crashlytics çökme verileri Google tarafından 90 gün içinde silinir. Verilerinizin silinmesini veya toplanmasının durdurulmasını talep etmek için aşağıdaki adresten bize ulaşabilirsiniz.</p>
+  <p>Cihaz üzerinde saklanan uygulama verileri cihazınızda kalır ve uygulama kaldırıldığında silinir. Android otomatik yedekleme kapsamına dahil edilmez. Firebase Crashlytics tarafından işlenen çökme kayıtları ve ilişkili tanımlayıcılar 90 gün saklanır; ardından Google tarafından silme süreci başlatılır. Cloudflare R2 üzerinden yapılan içerik isteklerine ilişkin teknik kayıtların saklama süresi hizmet sağlayıcının politikalarına ve yapılandırmasına bağlıdır.</p>
+  <p>Gizlilik ve veri işleme süreçleriyle ilgili sorularınız veya talepleriniz için <a href="mailto:rookie.iceberg.apps@gmail.com">rookie.iceberg.apps@gmail.com</a> adresinden bizimle iletişime geçebilirsiniz. Verilerinizin silinmesini talep etmek için de aynı adresten bize ulaşabilirsiniz.</p>
 
   <h2>5. Çocuklar</h2>
   <p>Uygulama 13 yaş ve üzeri kullanıcılara yöneliktir; 13 yaşından küçük çocuklardan bilerek kişisel veri toplamaz.</p>
 
-  <h2>6. İletişim</h2>
+  <h2>6. KVKK kapsamındaki haklarınız</h2>
+  <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında veri sorumlusu Rookie Iceberg'dir (iletişim: <a href="mailto:rookie.iceberg.apps@gmail.com">rookie.iceberg.apps@gmail.com</a>). Uygulama hesap oluşturmadığı ve kişisel bilgilerinizi tarafımıza göndermediği için tarafımızca saklanan kişisel veri bulunmamaktadır; sınırlı teknik veriler Google ve Cloudflare tarafından teknik hizmet sağlayıcı sıfatıyla işlenir.</p>
+  <p>KVKK'nın 11. maddesi kapsamında; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında verilerin aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmiş verilerin düzeltilmesini isteme, kanuni şartlar çerçevesinde silinmesini veya yok edilmesini isteme, kanuna aykırı işleme nedeniyle zararın giderilmesini talep etme haklarına sahipsiniz. Talepleriniz için yukarıdaki e-posta adresinden bizimle iletişime geçebilirsiniz.</p>
+
+  <h2>7. İletişim</h2>
   <p>Gizlilik ile ilgili sorularınız için: <a href="mailto:rookie.iceberg.apps@gmail.com">rookie.iceberg.apps@gmail.com</a></p>
 
   <footer>Bu politika değiştirilebilir; güncel sürüm her zaman bu adreste yayınlanır.</footer>
 </body>
 </html>
-
