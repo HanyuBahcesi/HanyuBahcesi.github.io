@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
   <title>Hanyu Bahçesi - Gizlilik Politikası</title>
   <style>
-    body { font-family: Segoe UI, Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1b2b22; }
+    :root { color-scheme: light dark; }
+    body { font-family: Segoe UI, Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1b2b22; background: #ffffff; }
     h1 { color: #14532d; }
     h2 { margin-top: 32px; color: #14532d; }
+    a { color: #14532d; }
     footer { margin-top: 48px; font-size: 0.9em; color: #555; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #f1ecf8; background: #1c1926; }
+      h1, h2, a { color: #d0bcff; }
+      footer { color: #b8b2c7; }
+    }
   </style>
 </head>
 <body>
   <h1>Hanyu Bahçesi - Gizlilik Politikası</h1>
-  <p>Son güncelleme: 28 Aralık 2026</p>
+  <p>Son güncelleme: 29 Aralık 2026</p>
 
   <p>Hanyu Bahçesi, Çince öğrenmeyi amaçlayan bir eğitim uygulamasıdır. Bu politika, uygulamayı kullanırken verilerinizin nasıl işlendiğini açıklar.</p>
 
   <h2>1. Toplanan veriler</h2>
   <ul>
-    <li><strong>Uygulama verileri:</strong> Okuma ilerlemesi, ayarlar ve kelime/tercih bilgileri cihazınızda yerel veritabanında (SQLite) ve cihaz depolamasında saklanır; tarafımıza gönderilmez. Android otomatik yedekleme bu verileri içermez.</li>
+    <li><strong>Uygulama verileri:</strong> Okuma ilerlemesi, ayarlar ve kelime/tercih bilgileri cihazınızda AES-256 ile şifrelenmiş yerel veritabanında (SQLCipher) ve cihaz depolamasında saklanır; tarafımıza gönderilmez. Android otomatik yedekleme bu verileri içermez.</li>
     <li><strong>Çökme ve tanılama verileri:</strong> Firebase Crashlytics (Google) aracılığıyla uygulama çökmeleri (Dart/Flutter ve yerel kod), hata yığın izleri, çökme anındaki cihaz/uygulama sürümü, işletim sistemi bilgileri, cihaz tanımlayıcısı ve Crashlytics kurulum kimliği otomatik olarak toplanır (uygulama içinde kapatma seçeneği yoktur). Bu veriler yalnızca hataları tespit etmek ve gidermek için kullanılır.</li>
     <li><strong>İçerik senkronizasyonu:</strong> Yayınlanan şarkı listesi, sözler ve ses dosyaları herkese açık Cloudflare R2 içerik dağıtım ağı üzerinden (https://pub-b0c2def2bdc244eea869311104c91912.r2.dev) salt okunur olarak indirilir. İsteklerde hesap veya kişisel bilgi gönderilmez; bağlantı sırasında IP adresiniz teknik olarak sunucu tarafından görülebilir.</li>
     <li><strong>Hesap:</strong> Uygulamada kullanıcı hesabı, giriş veya kayıt yoktur; ad, e-posta, telefon gibi kimlik bilgileri toplanmaz.</li>
@@ -45,3 +53,4 @@
   <footer>Bu politika değiştirilebilir; güncel sürüm her zaman bu adreste yayınlanır.</footer>
 </body>
 </html>
+
